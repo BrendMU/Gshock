@@ -28,18 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
+            testLabel = new Label();
             SuspendLayout();
+            // 
+            // testLabel
+            // 
+            testLabel.AutoSize = true;
+            testLabel.Location = new Point(385, 182);
+            testLabel.Name = "testLabel";
+            testLabel.Size = new Size(38, 15);
+            testLabel.TabIndex = 0;
+            testLabel.Text = "label1";
             // 
             // btnClickThis
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(testLabel);
             Name = "btnClickThis";
             Text = "GShock";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label testLabel;
     }
 }
