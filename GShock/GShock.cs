@@ -1,13 +1,24 @@
+using GShock.ModeSwitcher.Interfaces;
+
 namespace GShock
 {
-    public partial class btnClickThis : Form
+    public partial class GShock : Form
     {
-        public btnClickThis()
+        public GShock(ModeSwitcherBase modeSwitcher)
         {
             InitializeComponent();
+
+            clockLayout.Controls.Add(modeSwitcher.CurrentMode, 1, 1);
+            modeSwitcher.CurrentMode.Dock = DockStyle.Fill;
+            this.PerformLayout();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void clockLayout_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void timeModeControl1_Load(object sender, EventArgs e)
         {
 
         }

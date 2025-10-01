@@ -1,7 +1,13 @@
 ﻿namespace GShock.ModeSwitcher.Interfaces
 {
-    public interface IModeSwitcher
+    public abstract class ModeSwitcherBase
     {
-        void SwitchMode();
+        public UserControl CurrentMode { get; protected set;} 
+        public abstract void SwitchMode();
+
+        public ModeSwitcherBase(UserControl currentMode)
+        {
+            CurrentMode = currentMode;
+        }
     }
 }

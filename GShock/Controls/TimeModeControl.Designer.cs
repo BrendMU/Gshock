@@ -31,27 +31,39 @@
             components = new System.ComponentModel.Container();
             timeLabel = new Label();
             timer = new System.Windows.Forms.Timer(components);
+            dateTimePicker1 = new DateTimePicker();
             SuspendLayout();
             // 
             // timeLabel
             // 
             timeLabel.AutoSize = true;
-            timeLabel.Location = new Point(48, 64);
+            timeLabel.Location = new Point(3, 0);
             timeLabel.Name = "timeLabel";
-            timeLabel.Size = new Size(0, 15);
+            timeLabel.Size = new Size(54, 15);
             timeLabel.TabIndex = 0;
+            timeLabel.Text = "fgdfgdfg";
+            timeLabel.Click += timeLabel_Click;
             // 
             // timer
             // 
             timer.Interval = 1000;
             timer.Tick += timer_Tick;
             // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(127, 118);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(8, 23);
+            dateTimePicker1.TabIndex = 1;
+            // 
             // TimeModeControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(dateTimePicker1);
             Controls.Add(timeLabel);
             Name = "TimeModeControl";
+            Size = new Size(57, 18);
             ResumeLayout(false);
             PerformLayout();
         }
@@ -60,5 +72,6 @@
 
         private Label timeLabel;
         private System.Windows.Forms.Timer timer;
+        private DateTimePicker dateTimePicker1;
     }
 }

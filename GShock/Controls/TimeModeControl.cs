@@ -1,30 +1,59 @@
-﻿using GShock.Modes;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using GShock.ButtonsHandler.Interfaces;
 
 namespace GShock.Controls
 {
     public partial class TimeModeControl : UserControl
     {
-        private TimeMode _timeMode;
+        public int DisplayedHours { get; set; }
+        public int DisplayedMinutes { get; set; }
+        public int DisplayedSeconds { get; set; }
 
-        public TimeModeControl(TimeMode timeMode)
+        public TimeModeControl() : base()
         {
-            _timeMode = timeMode;
             InitializeComponent();
             timer.Enabled = true;
+            this.Visible = true;
         }
         private void timer_Tick(object sender, EventArgs e)
         {
-            timeLabel.Text = $"{_timeMode.DisplayedHours}:${_timeMode.DisplayedMinutes}:${_timeMode.DisplayedSeconds}";
-            _timeMode.IncreaseSeconds();
+            timeLabel.Text = $"{DisplayedHours}:${DisplayedMinutes}:${DisplayedSeconds}";
+            IncreaseSeconds();
+        }
+
+        public void IncreaseSeconds()
+        {
+            DisplayedSeconds++;
+
+            if (DisplayedSeconds >= 60)
+            {
+                increaseMinutes();
+            }
+        }
+
+        private void increaseMinutes()
+        {
+            DisplayedMinutes++;
+
+            if (DisplayedMinutes >= 60)
+            {
+                DisplayedMinutes = 0;
+                increaseHours();
+            }
+        }
+
+        private void increaseHours()
+        {
+            DisplayedHours++;
+
+            if (DisplayedHours >= 24)
+            {
+                DisplayedHours = 0;
+            }
+        }
+
+        private void timeLabel_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

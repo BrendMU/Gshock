@@ -1,21 +1,19 @@
-﻿using GShock.Modes.Interfaces;
-using GShock.ModeSwitcher.Interfaces;
+﻿using GShock.ModeSwitcher.Interfaces;
 
 namespace GShock.ModeSwitcher
 {
-    public class ModeSwitcher : IModeSwitcher
+    public class ModeSwitcher : ModeSwitcherBase
     {
-        private IEnumerable<ModeBase> _modes;
+        private IEnumerable<UserControl> _modes;
         private int _currentIndex = 0;
-        public ModeBase CurrentMode { get; private set; }
 
-        public ModeSwitcher(IEnumerable<ModeBase> modes)
+        public ModeSwitcher(IEnumerable<UserControl> modes) : base(null)
         {
             _modes = modes;
             CurrentMode = modes.First();
         }
 
-        public void SwitchMode()
+        public override void SwitchMode()
         {
             _currentIndex++;
 
